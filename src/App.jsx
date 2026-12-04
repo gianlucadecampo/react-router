@@ -1,11 +1,14 @@
+import { BrowserRouter } from "react-router"
 import Header from './components/layout/Header'
 import MainPage from './components/layout/MainPage'
 
 function App() {
   return (
     <>
-      <Header />
-      <MainPage />
+      <BrowserRouter>
+        <Header />
+        <MainPage />
+      </BrowserRouter>
     </>
   )
 }
