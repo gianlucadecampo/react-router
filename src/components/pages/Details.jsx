@@ -26,8 +26,15 @@ export default function Details() {
     return (
         <div>
             <div>
-                <h1 className="text-center font-bold text-cyan-600">{product.title}</h1>
-
+                <h1 className="text-center font-bold text-cyan-600 underline text-3xl">{product.title}</h1>
+                <img src={product.thumbnail} alt="..." className="mx-auto mt-3" />
+                <div className="flex flex-col gap-2 m-5">
+                    <h2>Category: {product.category}</h2>
+                    <p> Description: {product.description}</p>
+                    <p className="border-2 p-2 w-fit">${product.price}</p>
+                    <p>Brand: {product.brand}</p>
+                    <p>Warranty info: <span className="text-red-500 font-extrabold">{product.warrantyInformation}</span></p>
+                </div>
             </div>
         </div>
     )
