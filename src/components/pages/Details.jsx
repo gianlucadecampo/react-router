@@ -1,27 +1,30 @@
-import { useParams } from "react-router"
+import { useParams, useNavigate } from "react-router"
 import { useState, useEffect } from "react"
 
 export default function Details() {
 
     const { id } = useParams()
     const [product, setProduct] = useState({})
+    const navigate = useNavigate()
 
     useEffect(() => {
         async function fetchSingleProduct() {
             try {
                 const response = await fetch(`https://dummyjson.com/products/${id}`)
-                if (!response.ok) throw new Error('Error fetching the post!')
-                else {
-                    const data = await response.json()
-                    setProduct(data)
+                if (!response.ok) {
+                    if (response.status === 404) navigate('/products')  //check the id (if it doesn't exist return to the product page or if the error is not 404 throw an error)
+                    else throw new Error('Error fetching the products. Please retry later')
                 }
+
+                const data = await response.json()
+                setProduct(data)
             }
             catch (e) {
                 console.log(e.message)
             }
         }
         fetchSingleProduct()
-    }, [id])
+    }, [id, navigate])
 
     return (
         <div>

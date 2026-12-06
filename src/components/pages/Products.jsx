@@ -7,9 +7,15 @@ export default function Products() {
 
     useEffect(() => {
         async function fetchProducts() {
-            const response = await fetch('https://dummyjson.com/products?limit=10')
-            const data = await response.json()
-            setProduct(data.products) //.products is the access to element of the response array of objects
+            try {
+                const response = await fetch('https://dummyjson.com/products?limit=10')
+
+                const data = await response.json()
+                setProduct(data.products) //.products is the access to element of the response array of objects
+            }
+            catch (e) {
+                console.log(e.message)
+            }
         }
         fetchProducts()
     }, [])
