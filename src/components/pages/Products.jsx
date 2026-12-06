@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react"
+import { Link } from "react-router"
 
 export default function Products() {
 
@@ -8,7 +9,7 @@ export default function Products() {
         async function fetchProducts() {
             const response = await fetch('https://dummyjson.com/products?limit=10')
             const data = await response.json()
-            setProduct(data.products)
+            setProduct(data.products) //.products is the access to element of the response array of objects
         }
         fetchProducts()
     }, [])
@@ -21,13 +22,15 @@ export default function Products() {
                 {
                     product.map(prod => (
                         <div key={prod.id} className="border-4 border-cyan-300 border-solid p-3 m-4">
-                            <h3 className="font-mono font-semibold text-center">{prod.title}</h3>
-                            <p className="text-center italic text-sm">{`(${prod.category})`}</p>
-                            <img src={prod.thumbnail} alt={`img prod ${prod.id}`} className="" />
-                            <p className="flex justify-between items-center">
-                                <span className="border p-1">${prod.price}</span>
-                                <span>Brand: {prod.brand}</span>
-                            </p>
+                            <Link to={`/products/${prod.id}`}>
+                                <h3 className="font-mono font-semibold text-center">{prod.title}</h3>
+                                <p className="text-center italic text-sm">{`(${prod.category})`}</p>
+                                <img src={prod.thumbnail} alt={`img prod ${prod.id}`} className="" />
+                                <p className="flex justify-between items-center">
+                                    <span className="border p-1">${prod.price}</span>
+                                    <span>Brand: {prod.brand}</span>
+                                </p>
+                            </Link>
                         </div>
                     ))
                 }

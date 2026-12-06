@@ -1,0 +1,34 @@
+import { useParams } from "react-router"
+import { useState, useEffect } from "react"
+
+export default function Details() {
+
+    const { id } = useParams()
+    const [product, setProduct] = useState({})
+
+    useEffect(() => {
+        async function fetchSingleProduct() {
+            try {
+                const response = await fetch(`https://dummyjson.com/products/${id}`)
+                if (!response.ok) throw new Error('Error fetching the post!')
+                else {
+                    const data = await response.json()
+                    setProduct(data)
+                }
+            }
+            catch (e) {
+                console.log(e.message)
+            }
+        }
+        fetchSingleProduct()
+    }, [id])
+
+    return (
+        <div>
+            <div>
+                <h1 className="text-center font-bold text-cyan-600">{product.title}</h1>
+
+            </div>
+        </div>
+    )
+}

@@ -7,7 +7,7 @@ export default function Header() {
             <h1 className='font-extrabold text-sky-950 text-2xl underline'>Welcome to our beauty products e-commerce</h1>
             <ul className='flex-col'>
                 <li className='font-semibold'>
-                    <Link to="/home">HomePage</Link>
+                    <Link to="/">HomePage</Link>
                 </li>
                 <li className='font-semibold'>
                     <Link to="/products">Products</Link>

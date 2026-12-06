@@ -15,6 +15,9 @@ export default function AboutUs() {
                 up, our mission is to help you feel confident in your own skin, every
                 single day.
             </p>
+            <div className="text-center font-semibold text-gray-800 mt-8 underline">
+                Sponsored by Gianluca De Campo
+            </div>
         </div>
     )
 }
