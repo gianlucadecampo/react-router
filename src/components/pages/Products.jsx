@@ -1,12 +1,18 @@
 import { useState, useEffect } from "react"
 import { Link } from "react-router"
+import loader from "../../assets/loading.gif"
 
 export default function Products() {
 
     const [product, setProduct] = useState([])
+    const [isLoading, setIsLoading] = useState(false)
 
     useEffect(() => {
         async function fetchProducts() {
+            setIsLoading(true)
+            await new Promise((resolve) => {    //virtual delay from fetching
+                setTimeout(resolve, 300)
+            })
             try {
                 const response = await fetch('https://dummyjson.com/products?limit=10')
 
@@ -16,6 +22,9 @@ export default function Products() {
             catch (e) {
                 console.log(e.message)
             }
+            finally {
+                setIsLoading(false)
+            }
         }
         fetchProducts()
     }, [])
@@ -24,6 +33,7 @@ export default function Products() {
         <section>
             <h2 className="text-center text-blue-500 font-semibold text-xl">OUR PRODUCTS</h2>
             <hr className="mx-6 text-blue-800 border-solid border-t-2 mt-2" />
+            {isLoading && <img src={loader} alt="..." className="mx-auto m-5" />}
             <div className="grid grid-cols-2 gap-5">
                 {
                     product.map(prod => (
