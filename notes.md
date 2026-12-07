@@ -34,4 +34,3 @@ Per leggere l'id passato alla pagina di dettaglio del prodotto usiamo `useParams
 - Aggiungiamo una navigazione programmatica che riporti alla pagina di archivio prodotti se viene cercato un prodotto che non esiste;
 - Aggiungiamo un loading per caricamento dati nelle pagine dell'archivio e dettaglio prodotti.
 - Gestiamo la classe active per i link di navigazione nell'header
-- Mettiamo i link di ritorno alla homepage in ciascuna sezione
